@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aldervane Studio | Infrastructure that holds.</title>
+    <meta name="description" content="Aldervane Studio is a premier civil engineering and architectural consulting firm specializing in structural analysis, site planning, and project oversight.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <style>
+        /* STEP 3 — CSS FOUNDATION */
+        :root {
+            /* Color Tokens */
+            --color-bg: #0D0D0D;
+            --color-bg-raised: #161616;
+            --color-bg-subtle: #1E1E1E;
+            --color-border: #2A2A2A;
+            --color-text: #F0EDE8;
+            --color-text-muted: #8A8680;
+            --color-accent: #C8A96E;
+            --color-accent-dim: rgba(200, 169, 110, 0.15);
+
+            /* Spacing Scale */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 16px;
+            --space-4: 24px;
+            --space-5: 32px;
+            --space-6: 48px;
+            --space-7: 64px;
+            --space-8: 96px;
+            --space-9: 128px;
+
+            /* Typography */
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+
+            /* Transitions */
+            --transition-fast: 200ms ease;
+            --transition-medium: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 2. CSS Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 3. Base Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        /* 4. Utility Classes */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--space-4);
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: var(--space-3);
+            display: block;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+
+        /* 5. prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* STEP 4 — NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: var(--space-4) 0;
+            transition: var(--transition-medium);
+        }
+
+        header.scrolled {
+            background: rgba(13, 13, 13, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-3) 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-5);
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            position: relative;
+            padding: var(--space-1) 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--color-accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-link[aria-current="page"] {
+            color: var(--color-accent);
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 4px;
+        }
+
+        .nav-link:active {
+            color: var(--color-accent-dim);
+        }
+
+        .cta-button {
+            background-color: var(--color-accent);
+            color: var(--color-bg);
+            padding: var(--space-2) var(--space-4);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: var(--transition-fast);
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background-color: #d9be8c;
+            transform: scale(1.02);
+        }
+
+        .cta-button:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .cta-button:active {
+            background-color: #bfa065;
+            transform: scale(0.98);
+        }
+
+        .cta-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--color-text);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 300px;
+            background-color: var(--color-bg-raised);
+            z-index: 101;
+            padding: var(--space-8) var(--space-5);
+            transform: translateX(100%);
+            transition: transform var(--transition-medium);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-5);
+        }
+
+        .mobile-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition-medium);
+        }
+
+        .drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+        }
+
+        /* STEP 5 — HERO SECTION */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--color-bg);
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-headline {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: var(--space-5);
+            color: var(--color-text);
+        }
+
+        .hero-headline span {
+            display: block;
+        }
+
+        .hero-subtext {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            max-width: 600px;
+            margin-bottom: var(--space-6);
+            color: var(--color-text-muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            padding: var(--space-3) var(--space-6);
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--color-accent-dim);
+        }
+
+        .btn-ghost:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: var(--space-6);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--color-accent);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+        }
+
+        .scroll-indicator svg {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-indicator svg { animation: none; }
+        }
+
+        /* STEP 6 — ABOUT SECTION */
+        #about {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: var(--space-5);
+            color: var(--color-text);
+        }
+
+        .about-stats {
+            margin-top: var(--space-7);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-5);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--color-accent);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-text-muted);
+        }
+
+        .about-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .geometric-shape {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            color: var(--color-accent);
+            opacity: 0.8;
+        }
+
+        /* STEP 7 — SERVICES SECTION */
+        #services {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg-raised);
+        }
+
+        .services-header {
+            max-width: 700px;
+            margin-bottom: var(--space-7);
+        }
+
+        .services-header h2 {
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            color: var(--color-text);
+        }
+
+        .service-card {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: var(--space-6);
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .service-card:hover {
+            border-color: var(--color-accent);
+            background-color: var(--color-bg-raised);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            color: var(--color-text);
+        }
+
+        .service-card p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .service-icon {
+            width: 32px;
+            height: 32px;
+            color: var(--color-accent);
+        }
+
+        /* STEP 7.5 — SCROLL REVEAL STYLES */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-headline span {
+            display: block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .hero-headline span:nth-child(1) { animation-delay: 0.1s; }
+        .hero-headline span:nth-child(2) { animation-delay: 0.2s; }
+        .hero-headline span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes heroFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* STEP 8 — SELECTED WORK SECTION */
+        #work {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .work-header {
+            margin-bottom: var(--space-8);
+        }
+
+        .work-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+            align-items: center;
+            margin-bottom: var(--space-9);
+        }
+
+        .work-item.reverse {
+            direction: rtl;
+        }
+
+        .work-item.reverse .work-content {
+            direction: ltr;
+        }
+
+        .work-image {
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, var(--color-bg-subtle) 0%, var(--color-accent) 150%);
+            border: 1px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .work-content h3 {
+            font-size: 2rem;
+            margin-bottom: var(--space-2);
+            color: var(--color-text);
+        }
+
+        .work-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: var(--space-4);
+            display: block;
+        }
+
+        .work-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-top: var(--space-5);
+            font-weight: 600;
+            color: var(--color-text);
+            border-bottom: 1px solid transparent;
+        }
+
+        .work-link:hover {
+            color: var(--color-accent);
+            border-bottom-color: var(--color-accent);
+        }
+
+        /* STEP 9 — TEAM SECTION */
+        #team {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg-subtle);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-6);
+        }
+
+        .team-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--color-bg-subtle);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: var(--space-4);
+        }
+
+        .team-name {
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: var(--space-1);
+        }
+
+        .team-title {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-3);
+        }
+
+        .team-bio {
+            font-size: 0.8125rem;
+            line-height: 1.4;
+        }
+
+        /* STEP 10 — TESTIMONIALS SECTION */
+        #testimonials {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .testimonial-container {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+        }
+
+        .testimonial-item {
+            padding-left: var(--space-6);
+            border-left: 2px solid var(--color-accent);
+            position: relative;
+        }
+
+        .testimonial-item::before {
+            content: "\201C";
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: var(--font-display);
+            font-size: 5rem;
+            color: var(--color-accent);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .testimonial-quote {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            line-height: 1.4;
+            color: var(--color-text);
+            margin-bottom: var(--space-4);
+        }
+
+        .testimonial-attribution {
+            font-size: 0.875rem;
+        }
+
+        .testimonial-name {
+            display: block;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .testimonial-role {
+            color: var(--color-text-muted);
+        }
+
+        /* STEP 11 — CONTACT SECTION */
+        #contact {
+            padding: var(--space-9) 0;
+            background-color: var(--color-bg-raised);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-9);
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-4);
+            color: var(--color-text);
+        }
+
+        .contact-details {
+            margin-top: var(--space-7);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .contact-detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+        }
+
+        .contact-value {
+            font-size: 1rem;
+            color: var(--color-text);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+        }
+
+        .form-control {
+            background-color: var(--color-bg);
+            border: 1px solid var(--color-border);
+            padding: var(--space-3);
+            color: var(--color-text);
+            font-family: inherit;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .form-control.touched:invalid {
+            border-color: #e53e3e;
+        }
+
+        .form-control:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C8A96E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right var(--space-3) center;
+            padding-right: var(--space-7);
+        }
+
+        .submit-btn {
+            margin-top: var(--space-2);
+            padding: var(--space-4);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .submit-btn:disabled {
+            background-color: var(--color-text-muted);
+            transform: none;
+        }
+
+        /* STEP 12 — FOOTER STYLES */
+        footer {
+            padding: var(--space-8) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--space-7);
+            margin-bottom: var(--space-8);
+        }
+
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: var(--space-4);
+            display: block;
+        }
+
+        .footer-tagline {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            max-width: 240px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            margin-bottom: var(--space-4);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .footer-link {
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            transition: var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-copy {
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--color-border);
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid > :first-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid > :first-child {
+                grid-column: span 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- STEP 4 — NAVIGATION -->
+    <header id="main-header" role="banner">
+        <div class="container nav-container">
+            <a href="#" class="logo">Aldervane</a>
+            
+            <nav class="nav-links" role="navigation" aria-label="Main Navigation">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#team" class="nav-link">Team</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#contact" class="cta-button">Get in Touch</a>
+            </nav>
+
+            <button class="hamburger" id="menu-toggle" aria-label="Open Menu" aria-expanded="false" aria-controls="mobile-nav">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="mobile-drawer" id="mobile-nav" aria-label="Mobile Navigation">
+        <button id="close-menu" style="align-self: flex-end; color: var(--color-text-muted);" aria-label="Close Menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+        <nav style="display: flex; flex-direction: column; gap: var(--space-5);">
+            <a href="#about" class="nav-link mobile-link">About</a>
+            <a href="#services" class="nav-link mobile-link">Services</a>
+            <a href="#work" class="nav-link mobile-link">Work</a>
+            <a href="#team" class="nav-link mobile-link">Team</a>
+            <a href="#contact" class="nav-link mobile-link">Contact</a>
+        </nav>
+        <a href="#contact" class="cta-button" style="text-align: center; margin-top: auto;">Get in Touch</a>
+    </aside>
+
+    <!-- STEP 2 — DOCUMENT STRUCTURE (MAIN) -->
+    <main id="main-content">
+        <!-- STEP 5 — HERO -->
+        <section id="hero" aria-labelledby="hero-title">
+            <div class="container hero-content" data-reveal>
+                <h1 id="hero-title" class="hero-headline">
+                    <span>Precision built</span>
+                    <span>into every</span>
+                    <span>structure.</span>
+                </h1>
+                <p class="hero-subtext">
+                    Aldervane Studio bridges the gap between ambitious architectural vision and rigorous engineering reality. We deliver infrastructure that endures through technical mastery and uncompromising detail.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contact" class="cta-button" style="padding: var(--space-3) var(--space-6);">Start a Project</a>
+                    <a href="#work" class="btn-ghost">View Portfolio</a>
+                </div>
+            </div>
+            <div class="scroll-indicator" aria-hidden="true">
+                <span>Scroll</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"></path>
+                </svg>
+            </div>
+        </section>
+
+        <section id="about" aria-labelledby="about-title">
+            <div class="container about-grid">
+                <div class="about-text" data-reveal>
+                    <span class="section-label">About</span>
+                    <h2 id="about-title">Fourteen years.<br>No shortcuts.</h2>
+                    <p>
+                        Established in 2011, Aldervane Studio provides high-precision engineering consultation for complex infrastructure projects. We specialize in identifying structural vulnerabilities and site constraints before they become costly liabilities.
+                    </p>
+                    <p style="margin-top: var(--space-4);">
+                        Our team operates at the intersection of technical rigor and environmental stewardship, ensuring every project meets the highest standards of safety and sustainability.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-item" data-reveal>
+                            <span class="stat-number">14</span>
+                            <span class="stat-label">Years</span>
+                        </div>
+                        <div class="stat-item" data-reveal>
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-item" data-reveal>
+                            <span class="stat-number">18</span>
+                            <span class="stat-label">Countries</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual" aria-hidden="true" data-reveal>
+                    <svg class="geometric-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 10L90 10L90 90L10 90L10 10Z" stroke="currentColor" stroke-width="0.5"/>
+                        <path d="M50 10L90 50L50 90L10 50L50 10Z" stroke="currentColor" stroke-width="0.5"/>
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="0.5"/>
+                        <path d="M10 50H90" stroke="currentColor" stroke-width="0.2"/>
+                        <path d="M50 10V90" stroke="currentColor" stroke-width="0.2"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+        <section id="services" aria-labelledby="services-title">
+            <div class="container">
+                <div class="services-header" data-reveal>
+                    <span class="section-label">Services</span>
+                    <h2 id="services-title">Technical expertise for critical infrastructure.</h2>
+                </div>
+                <div class="grid-4">
+                    <div class="service-card" data-reveal>
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 21h18M3 7v14M21 7v14M2 7h20M12 7v14M12 3v4"></path>
+                        </svg>
+                        <h3>Structural Analysis</h3>
+                        <p>Rigorous modeling and stress testing of complex frameworks to ensure long-term stability and safety compliance.</p>
+                    </div>
+                    <div class="service-card" data-reveal>
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3h18v18H3V3zM3 9h18M3 15h18M9 3v18M15 3v18"></path>
+                        </svg>
+                        <h3>Site Planning & Assessment</h3>
+                        <p>Comprehensive geospatial evaluation and hydrological studies to mitigate environmental risks before construction begins.</p>
+                    </div>
+                    <div class="service-card" data-reveal>
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                        <h3>Materials Consultation</h3>
+                        <p>Specialized advice on concrete, steel, and composite performance standards tailored to specific climatic conditions.</p>
+                    </div>
+                    <div class="service-card" data-reveal>
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3>Project Oversight</h3>
+                        <p>Phase-by-phase technical auditing to ensure architectural intent is maintained without compromising engineering integrity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="work" aria-labelledby="work-title">
+            <div class="container">
+                <div class="work-header" data-reveal>
+                    <span class="section-label">Selected Work</span>
+                    <h2 id="work-title">Engineering landmarks.</h2>
+                </div>
+                
+                <div class="work-item" data-reveal>
+                    <div class="work-image"></div>
+                    <div class="work-content">
+                        <span class="work-category">Infrastructure</span>
+                        <h3>Halcyon Bridge Expansion</h3>
+                        <p>Comprehensive structural fatigue analysis and load-bearing redesign for the city's primary arterial crossing.</p>
+                        <a href="#" class="work-link">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="work-item reverse" data-reveal>
+                    <div class="work-image"></div>
+                    <div class="work-content">
+                        <span class="work-category">Commercial</span>
+                        <h3>Meridian Office Complex</h3>
+                        <p>Seismic retrofitting and sustainable materials consultation for a 40-story multi-use development.</p>
+                        <a href="#" class="work-link">View Project &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="work-item" data-reveal>
+                    <div class="work-image"></div>
+                    <div class="work-content">
+                        <span class="work-category">Industrial Consulting</span>
+                        <h3>Orvey Industrial Site Review</h3>
+                        <p>Full-scale environmental impact assessment and foundation planning for a remote manufacturing facility.</p>
+                        <a href="#" class="work-link">View Project &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="team" aria-labelledby="team-title">
+            <div class="container">
+                <div class="work-header" data-reveal>
+                    <span class="section-label">Team</span>
+                    <h2 id="team-title">Our technical lead.</h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card" data-reveal>
+                        <div class="team-avatar">MV</div>
+                        <div class="team-name">Maren Voss</div>
+                        <div class="team-title">Principal Engineer</div>
+                        <p class="team-bio">Specialist in bridge structural health and large-scale infrastructure stress modeling.</p>
+                    </div>
+                    <div class="team-card" data-reveal>
+                        <div class="team-avatar">TC</div>
+                        <div class="team-name">Theo Calabrese</div>
+                        <div class="team-title">Creative Director</div>
+                        <p class="team-bio">Leading the intersection of functional industrial design and modern urban aesthetics.</p>
+                    </div>
+                    <div class="team-card" data-reveal>
+                        <div class="team-avatar">SO</div>
+                        <div class="team-name">Sina Okafor</div>
+                        <div class="team-title">Project Lead</div>
+                        <p class="team-bio">Coordinating multi-disciplinary teams across international borders and complex sites.</p>
+                    </div>
+                    <div class="team-card" data-reveal>
+                        <div class="team-avatar">LH</div>
+                        <div class="team-name">Lena Hartwig</div>
+                        <div class="team-title">Senior Consultant</div>
+                        <p class="team-bio">Expert in environmental compliance and sustainable materials procurement systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <div class="testimonial-container">
+                    <div class="testimonial-item" data-reveal>
+                        <blockquote class="testimonial-quote">
+                            Aldervane's analysis identified load issues we had missed for two years. Their documentation alone saved us significant rework.
+                        </blockquote>
+                        <cite class="testimonial-attribution">
+                            <span class="testimonial-name">Petra Holm</span>
+                            <span class="testimonial-role">Operations Director, Brynfeld Group</span>
+                        </cite>
+                    </div>
+                    <div class="testimonial-item" data-reveal>
+                        <blockquote class="testimonial-quote">
+                            The site assessment was thorough and delivered three weeks early. Rare in this field.
+                        </blockquote>
+                        <cite class="testimonial-attribution">
+                            <span class="testimonial-name">Marcus Deane</span>
+                            <span class="testimonial-role">CEO, Ironfeld Developments</span>
+                        </cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="contact-info" data-reveal>
+                    <span class="section-label">Contact</span>
+                    <h2 id="contact-title">Let's build with precision.</h2>
+                    <p>Inquiries regarding structural consultation, site assessment, or collaborative opportunities are handled with technical priority.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-detail-item">
+                            <span class="contact-label">Location</span>
+                            <span class="contact-value">14 Meridian Row, Sector 7, Halcyon City</span>
+                        </div>
+                        <div class="contact-detail-item">
+                            <span class="contact-label">Phone</span>
+                            <span class="contact-value">+1 (800) 204-5571</span>
+                        </div>
+                        <div class="contact-detail-item">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value">contact@aldervanestudio.example</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container" data-reveal>
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required placeholder="Jane Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required placeholder="jane@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select id="subject" name="subject" class="form-control" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="project">Project Request</option>
+                                <option value="careers">Careers</option>
+                                <option value="press">Press</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-control" required style="min-height: 120px;" placeholder="Describe your technical requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="cta-button submit-btn" id="submit-btn">Send Message</button>
+                        <div id="form-status" style="margin-top: var(--space-4); font-size: 0.875rem; display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- STEP 12 — FOOTER -->
+    <footer id="main-footer" role="contentinfo">
+        <div class="container" data-reveal>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">Aldervane</a>
+                    <p class="footer-tagline">Providing high-precision engineering consultation for complex infrastructure since 2011.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about" class="footer-link">About</a></li>
+                        <li><a href="#team" class="footer-link">Team</a></li>
+                        <li><a href="#contact" class="footer-link">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services" class="footer-link">Structural Analysis</a></li>
+                        <li><a href="#services" class="footer-link">Site Planning</a></li>
+                        <li><a href="#services" class="footer-link">Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">Cookie Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 Aldervane Studio. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // NAVIGATION & SCROLL
+        const header = document.getElementById('main-header');
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileNav = document.getElementById('mobile-nav');
+        const drawerOverlay = document.getElementById('drawer-overlay');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Scroll state for header
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            updateActiveNavLink();
+        });
+
+        // Mobile drawer toggle
+        const toggleMenu = (open) => {
+            mobileNav.classList.toggle('open', open);
+            drawerOverlay.classList.toggle('open', open);
+            menuToggle.setAttribute('aria-expanded', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+            if (open) {
+                closeMenu.focus();
+                document.addEventListener('keydown', handleFocusTrap);
+            } else {
+                menuToggle.focus();
+                document.removeEventListener('keydown', handleFocusTrap);
+            }
+        };
+
+        // Focus trap for accessibility
+        const handleFocusTrap = (e) => {
+            if (e.key === 'Tab') {
+                const focusableElements = mobileNav.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+
+                if (e.shiftKey) {
+                    if (document.activeElement === firstElement) {
+                        e.preventDefault();
+                        lastElement.focus();
+                    }
+                } else {
+                    if (document.activeElement === lastElement) {
+                        e.preventDefault();
+                        firstElement.focus();
+                    }
+                }
+            }
+            if (e.key === 'Escape') {
+                toggleMenu(false);
+            }
+        };
+
+        menuToggle.addEventListener('click', () => toggleMenu(true));
+        closeMenu.addEventListener('click', () => toggleMenu(false));
+        drawerOverlay.addEventListener('click', () => toggleMenu(false));
+        mobileLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+        // Update aria-current based on scroll
+        const updateActiveNavLink = () => {
+            let current = "";
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.removeAttribute('aria-current');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        };
+
+        // SCROLL REVEAL (IntersectionObserver)
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Staggering effect for elements entering at same time
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                    }, index * 80);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+        // FORM VALIDATION
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        const formControls = contactForm.querySelectorAll('.form-control');
+
+        formControls.forEach(control => {
+            control.addEventListener('blur', () => {
+                control.classList.add('touched');
+            });
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+            
+            formControls.forEach(control => {
+                control.classList.add('touched');
+                if (!control.checkValidity()) {
+                    isValid = false;
+                }
+            });
+
+            if (isValid) {
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending...';
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    formStatus.style.display = 'block';
+                    formStatus.style.color = 'var(--color-accent)';
+                    formStatus.textContent = 'Thank you. Your message has been received and will be reviewed by our technical team.';
+                    contactForm.reset();
+                    formControls.forEach(c => c.classList.remove('touched'));
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                }, 1500);
+            }
+        });
+
+        // Initialize
+        updateActiveNavLink();
+    </script>
+</body>
+</html>
